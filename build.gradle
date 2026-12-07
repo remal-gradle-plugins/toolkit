@@ -39,7 +39,7 @@ buildscript {
             'name.remal.gradle-plugins.classes-relocation:classes-relocation:2.1.8',
             'name.remal.gradle-plugins.generate-sources:generate-sources:2.0.7',
             'name.remal.gradle-plugins.github-repository-info:github-repository-info:1.1.2',
-            'name.remal.gradle-plugins.idea-settings:idea-settings:4.0.9',
+            'name.remal.gradle-plugins.idea-settings:idea-settings:4.0.10',
             'gradle.plugin.org.jetbrains.gradle.plugin.idea-ext:gradle-idea-ext:1.4.1',
             'com.gradle.publish:plugin-publish-plugin:2.1.1',
             'org.gradle.plugin:compatibility-plugin:1.1.0',
