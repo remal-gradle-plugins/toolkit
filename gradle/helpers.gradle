@@ -651,6 +651,7 @@ Closure<List<String>> getPluginVersions = { String pluginId ->
         if (e.statusCode == 404) {
             return []
         }
+        throw e
     }
 
     List<String> versions = metadata.versioning.versions.version*.text().collect()
