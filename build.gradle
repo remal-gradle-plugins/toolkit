@@ -31,7 +31,7 @@ buildscript {
     addRootBuildscriptDependencies(
         'rootBuildscriptPluginDependencies',
         [
-            'name.remal.gradle-plugins.lombok:lombok:3.2.2',
+            'name.remal.gradle-plugins.lombok:lombok:3.2.3',
             'name.remal.gradle-plugins.merge-resources:merge-resources:5.0.8',
             'name.remal.gradle-plugins.test-source-sets:test-source-sets:5.0.9',
             'name.remal.gradle-plugins.sonarlint:sonarlint:7.2.0',
