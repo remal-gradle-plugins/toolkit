@@ -161,6 +161,15 @@ allprojects {
                 return false
             }
 
+            // Propagate the Maven mirror opt-in to test JVMs, so tests that resolve
+            // dependencies use the same mirror as the outer build.
+            boolean mavenMirrorSettingsEnabled = project.providers.gradleProperty('org.gradle.mirror.maven.settings')
+                .map { it.toBoolean() }
+                .getOrElse(false)
+            if (mavenMirrorSettingsEnabled) {
+                systemProperty('org.gradle.mirror.maven.settings', 'true')
+            }
+
             useJUnitPlatform()
             systemProperty('junit.jupiter.extensions.autodetection.enabled', 'true')
             systemProperty('junit.jupiter.execution.parallel.enabled', 'true')
