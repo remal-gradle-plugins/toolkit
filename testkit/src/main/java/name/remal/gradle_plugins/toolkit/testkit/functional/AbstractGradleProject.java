@@ -700,6 +700,15 @@ public abstract class AbstractGradleProject<
             arguments
         );
 
+        // Propagate the outer build's Maven mirror opt-in, so TestKit builds resolve
+        // dependencies through the same mirror.
+        if (Boolean.parseBoolean(System.getProperty("org.gradle.mirror.maven.settings"))) {
+            allArguments = concatArguments(
+                allArguments,
+                new @Nullable String[]{"-Dorg.gradle.mirror.maven.settings=true"}
+            );
+        }
+
         if (withConfigurationCache) {
             allArguments = concatArguments(
                 allArguments,
