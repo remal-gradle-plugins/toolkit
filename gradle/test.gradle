@@ -163,9 +163,7 @@ allprojects {
 
             // Propagate the Maven mirror opt-in to test JVMs, so tests that resolve
             // dependencies use the same mirror as the outer build.
-            boolean mavenMirrorSettingsEnabled = project.providers.gradleProperty('org.gradle.mirror.maven.settings')
-                .map { it.toBoolean() }
-                .getOrElse(false)
+            boolean mavenMirrorSettingsEnabled = Boolean.parseBoolean(System.getProperty('org.gradle.mirror.maven.settings'))
             if (mavenMirrorSettingsEnabled) {
                 systemProperty('org.gradle.mirror.maven.settings', 'true')
             }
